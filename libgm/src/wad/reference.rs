@@ -4,7 +4,9 @@
 use std::fmt;
 use std::hash::Hash;
 use std::hash::Hasher;
-use std::hint::cold_path;
+// cold_path is nightly-only; use a no-op polyfill on stable
+#[inline]
+const fn cold_path() {}
 use std::marker::PhantomData;
 
 use crate::prelude::*;

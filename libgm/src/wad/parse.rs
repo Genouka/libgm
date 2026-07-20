@@ -373,7 +373,13 @@ fn parse(raw_data: &[u8], options: &ParsingOptions) -> Result<GMData> {
     let sounds: Sounds = reader.read_chunk()?;
     let paths: Paths = reader.read_chunk()?;
     let options: Options = reader.read_chunk()?;
-    let sequences: Sequences = reader.read_chunk()?;
+    let sequences: Sequences = match reader.read_chunk() {
+        Ok(s) => s,
+        Err(e) => {
+            log::warn!("Failed to parse SEQN chunk, using empty sequences: {e}");
+            Sequences::default()
+        }
+    };
     let particle_systems: ParticleSystems = reader.read_chunk()?;
     let particle_emitters: ParticleEmitters = reader.read_chunk()?;
     let language_info: LanguageInfo = reader.read_chunk()?;

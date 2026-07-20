@@ -1,6 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-only
 use std::collections::HashMap;
-use std::hint::cold_path;
+// cold_path is nightly-only; use a no-op polyfill on stable
+#[inline]
+const fn cold_path() {}
 
 use crate::prelude::*;
 use crate::wad::elem::texture_page_item::TexturePageItem;

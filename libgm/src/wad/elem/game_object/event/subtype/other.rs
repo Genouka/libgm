@@ -189,6 +189,9 @@ Other {
 
     /// The async system event.
     AsyncSystem = 75,
+
+    /// The async broadcast message event.
+    AsyncBroadcast = 76,
 });
 
 impl EventSubtype for Other {
