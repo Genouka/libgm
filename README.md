@@ -3,7 +3,10 @@
 [![Crates.io](https://img.shields.io/crates/v/libgm)](https://crates.io/crates/libgm)
 [![Documentation](https://img.shields.io/docsrs/libgm)](https://docs.rs/libgm)
 
-# LibGM
+# LibGM (Fork by Genouka)
+
+Changes:
+- You can recompile gml to bytecode.
 
 A tool for unpacking, decompiling and modding GameMaker games such as Undertale or Deltarune.
 
